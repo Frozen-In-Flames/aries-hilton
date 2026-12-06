@@ -344,6 +344,18 @@ function retrieve(question) {
     if (i !== undefined) counts.set(i, (counts.get(i) || 0) + 1);
   }
   if (!counts.size) return { covered: false, top: [], reason: 'no-terms' };
+  // Gate v3 (2026-12-06, added with the first automated test battery):
+  // gate v2's anchor lets one distinctive in-vocabulary term cover a
+  // question whose other content words are absent from the record
+  // entirely ("bake" covered "How do I bake sourdough bread?" although
+  // sourdough and bread appear nowhere in the record). When most of a
+  // question's content words are unknown to the record, decline: the
+  // record does not cover what it has never mentioned.
+  const contentTokens = [...new Set(tokens.filter((t) => !NON_ANCHOR.has(t)))];
+  const knownContent = contentTokens.filter((t) => IDX.termToIdx.has(t));
+  if (contentTokens.length >= 2 && knownContent.length * 2 < contentTokens.length) {
+    return { covered: false, top: [], reason: 'mostly-unknown' };
+  }
   const q = new Float64Array(IDX.idf.length);
   let norm = 0;
   for (const [i, c] of counts) {
