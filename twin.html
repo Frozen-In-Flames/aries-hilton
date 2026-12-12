@@ -13,9 +13,10 @@
 }
 </script>
 <style>
-  :root { --bg: #faf9f7; --fg: #191920; --dim: #5d5d68; --ice: #0b6ea8; --line: #dcdce2; }
+  :root { --bg: #05070d; --fg: #eef2f6; --dim: #b9c4cf; --ice: #8fd8ff; --line: rgba(180,210,235,0.28); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--fg); font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.7; }
+  html { background: #05070d; }
+  body { color: var(--fg); text-shadow: 0 1px 8px rgba(0,0,0,0.55); font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.7; }
   .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
   header { text-align: center; margin-bottom: 36px; }
   h1 { font-size: 2rem; letter-spacing: 0.01em; }
@@ -23,10 +24,10 @@
   .lede { color: var(--dim); margin-top: 14px; font-size: 1.05rem; }
   h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--ice); font-weight: 600; }
   p { margin-bottom: 14px; }
-  a { color: var(--ice); text-decoration: none; border-bottom: 1px solid #b9d9ec; }
+  a { color: var(--ice); text-decoration: none; border-bottom: 1px solid rgba(143,216,255,0.4); }
   a:hover { border-bottom-color: var(--ice); }
   section { margin-bottom: 40px; }
-  #stage { position: relative; width: 100%; height: 540px; background: #ffffff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  #stage { position: relative; width: 100%; height: 540px; background: rgba(8,12,20,0.55); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
   #stage canvas { display: block; }
   #stage .hint { position: absolute; left: 14px; bottom: 10px; color: var(--dim); font-size: 0.85rem; pointer-events: none; }
   #stage .loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--dim); font-size: 1rem; }
@@ -35,9 +36,9 @@
   .versions ul { margin: 12px 0 0 20px; }
   .versions li { margin-bottom: 10px; }
   form.ask { display: flex; gap: 10px; margin-top: 6px; }
-  form.ask input[type="text"] { flex: 1; background: #ffffff; border: 1px solid var(--line); border-radius: 8px; color: var(--fg); padding: 12px 14px; font-size: 1rem; font-family: inherit; }
+  form.ask input[type="text"] { flex: 1; background: rgba(8,12,20,0.55); border: 1px solid var(--line); border-radius: 8px; color: var(--fg); padding: 12px 14px; font-size: 1rem; font-family: inherit; }
   form.ask input[type="text"]:focus { outline: none; border-color: var(--ice); }
-  form.ask button { background: #ffffff; border: 1px solid var(--line); border-radius: 8px; color: var(--fg); padding: 12px 18px; font-size: 1rem; cursor: pointer; font-family: inherit; }
+  form.ask button { background: rgba(8,12,20,0.55); border: 1px solid var(--line); border-radius: 8px; color: var(--fg); padding: 12px 18px; font-size: 1rem; cursor: pointer; font-family: inherit; }
   form.ask button:hover { border-color: var(--ice); color: var(--ice); }
   form.ask button:disabled { opacity: 0.5; cursor: default; }
   .controls-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-top: 14px; }
@@ -45,12 +46,12 @@
   .voice-note { color: var(--dim); font-size: 0.9rem; }
   .voice-note strong { color: var(--ice); font-weight: 600; }
   #status { color: var(--dim); font-size: 0.92rem; margin-top: 10px; min-height: 1.5em; }
-  #answer { margin-top: 22px; border: 1px solid var(--line); border-radius: 12px; background: #ffffff; padding: 20px 22px; display: none; }
+  #answer { margin-top: 22px; border: 1px solid var(--line); border-radius: 12px; background: rgba(8,12,20,0.55); padding: 20px 22px; display: none; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-  .chip { background: #ffffff; border: 1px solid var(--line); border-radius: 999px; color: var(--fg); padding: 6px 13px; font-size: 0.88rem; cursor: pointer; font-family: inherit; }
+  .chip { background: rgba(8,12,20,0.55); border: 1px solid var(--line); border-radius: 999px; color: var(--fg); padding: 6px 13px; font-size: 0.88rem; cursor: pointer; font-family: inherit; }
   .chip:hover { border-color: var(--ice); color: var(--ice); }
   .tour-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 6px; }
-  .tour-bar button { background: #ffffff; border: 1px solid var(--line); border-radius: 8px; color: var(--fg); padding: 9px 16px; font-size: 0.95rem; cursor: pointer; font-family: inherit; }
+  .tour-bar button { background: rgba(8,12,20,0.55); border: 1px solid var(--line); border-radius: 8px; color: var(--fg); padding: 9px 16px; font-size: 0.95rem; cursor: pointer; font-family: inherit; }
   .tour-bar button:hover { border-color: var(--ice); color: var(--ice); }
   #tourStatus { color: var(--dim); font-size: 0.95rem; }
   #answer .lead { font-size: 1.05rem; margin-bottom: 12px; }
@@ -62,15 +63,126 @@
   figure { margin: 18px 0; }
   figure img, figure video { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); background: #000; }
   figcaption { color: var(--dim); font-size: 0.92rem; margin-top: 8px; line-height: 1.55; }
-  .status { border: 1px solid var(--line); border-radius: 12px; background: #ffffff; padding: 14px 18px; margin: 16px 0; text-align: left; }
+  .status { border: 1px solid var(--line); border-radius: 12px; background: rgba(8,12,20,0.55); padding: 14px 18px; margin: 16px 0; text-align: left; }
   .status strong { color: var(--ice); }
   h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  #living-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
+  section { background: rgba(8,12,20,0.55); border: 1px solid var(--line); border-radius: 16px; padding: 26px 26px 22px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .versions { background: none; border: none; padding: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  @media (max-width: 560px) { .wrap { padding: 32px 16px 64px; } section { padding: 20px 18px 16px; } #stage { height: 380px; } }
 </style>
 </head>
 <body>
+<canvas id="living-bg" aria-hidden="true"></canvas>
+<script>
+(function () {
+  var canvas = document.getElementById('living-bg');
+  var gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false });
+  if (!gl) { canvas.style.display = 'none'; return; }
+  var vs = 'attribute vec2 p; void main(){ gl_Position = vec4(p,0.0,1.0); }';
+  var fs = [
+    'precision mediump float;',
+    'uniform vec2 uRes; uniform float uTime; uniform vec2 uPar;',
+    'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }',
+    'float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);',
+    '  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }',
+    'float fbm(vec2 p){ float v=0.0, a=0.5; for(int i=0;i<5;i++){ v+=a*noise(p); p=p*2.03+vec2(17.3,9.1); a*=0.55; } return v; }',
+    'float particles(vec2 uv, float scale, float speed, float dir){',
+    '  vec2 g = uv*scale; g.y += uTime*speed*dir; g.x += sin(uTime*0.3+floor(g.y))*0.15;',
+    '  vec2 id = floor(g); vec2 f = fract(g)-0.5;',
+    '  float h = hash(id);',
+    '  vec2 off = vec2(hash(id+7.0), hash(id+13.0))-0.5;',
+    '  float d = length(f-off*0.7);',
+    '  float tw = 0.55+0.45*sin(uTime*(1.0+h*2.0)+h*40.0);',
+    '  return smoothstep(0.09,0.0,d)*step(0.72,h)*tw;',
+    '}',
+    'void main(){',
+    '  vec2 uv = gl_FragCoord.xy/uRes;',
+    '  vec2 asp = vec2(uRes.x/uRes.y, 1.0);',
+    '  vec2 p = (uv-0.5)*asp;',
+    '  float t = uTime*0.045;',
+    '  vec2 par = uPar*0.06;',
+    '  float vapor = fbm(p*2.4 + vec2(t*1.4, -t) + par);',
+    '  float vapor2 = fbm(p*4.5 - vec2(t*2.0, t*0.6) - par*1.7);',
+    '  float depth = fbm(p*1.3 + vec2(-t*0.5, t*0.3) + par*0.5);',
+    '  vec3 deep = vec3(0.012,0.016,0.035);',
+    '  vec3 iceDeep = vec3(0.02,0.10,0.18);',
+    '  vec3 ice = vec3(0.20,0.62,0.85);',
+    '  vec3 fireDeep = vec3(0.16,0.03,0.01);',
+    '  vec3 fire = vec3(0.95,0.38,0.08);',
+    '  float iceSide = smoothstep(0.25,-0.55,p.x + (vapor-0.5)*0.55);',
+    '  float fireSide = smoothstep(-0.25,0.55,p.x + (vapor2-0.5)*0.55);',
+    '  float rise = smoothstep(0.75,-0.65,p.y);',
+    '  vec3 col = deep;',
+    '  col = mix(col, iceDeep, depth*0.85);',
+    '  col += ice * iceSide * pow(vapor,2.4) * 0.55;',
+    '  col += ice * pow(vapor2,3.0) * 0.16;',
+    '  col = mix(col, fireDeep, fireSide*rise*0.75);',
+    '  col += fire * fireSide * pow(vapor2,2.2) * rise * 0.65;',
+    '  col += vec3(1.0,0.62,0.20) * fireSide * pow(vapor,4.0) * rise * 0.5;',
+    '  float frost = particles(uv*asp + par*2.0, 26.0, 0.028, 1.0);',
+    '  float embers = particles(uv*asp - par*2.6, 20.0, 0.045, -1.0);',
+    '  col += vec3(0.65,0.85,1.0) * frost * (0.25+0.75*iceSide) * 0.8;',
+    '  col += vec3(1.0,0.45,0.10) * embers * (0.25+0.75*fireSide) * 0.9;',
+    '  float vig = smoothstep(1.25,0.35,length(p));',
+    '  col *= 0.45+0.55*vig;',
+    '  gl_FragColor = vec4(col,1.0);',
+    '}'
+  ].join('\n');
+  function shader(type, src){ var s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s; }
+  var prog = gl.createProgram();
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { canvas.style.display='none'; return; }
+  gl.useProgram(prog);
+  var buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  var loc = gl.getAttribLocation(prog,'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var uRes = gl.getUniformLocation(prog,'uRes');
+  var uTime = gl.getUniformLocation(prog,'uTime');
+  var uPar = gl.getUniformLocation(prog,'uPar');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var parX = 0, parY = 0, targetX = 0, targetY = 0;
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.floor(window.innerWidth*dpr*0.75);
+    canvas.height = Math.floor(window.innerHeight*dpr*0.75);
+    gl.viewport(0,0,canvas.width,canvas.height);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  window.addEventListener('pointermove', function(e){
+    targetX = (e.clientX/window.innerWidth-0.5)*2;
+    targetY = (e.clientY/window.innerHeight-0.5)*2;
+  }, { passive: true });
+  window.addEventListener('scroll', function(){
+    targetY = Math.min(window.scrollY/1200, 1.4)-0.4;
+  }, { passive: true });
+  var start = performance.now();
+  function frame(now){
+    parX += (targetX-parX)*0.04;
+    parY += (targetY-parY)*0.04;
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform1f(uTime, reduced ? 24.0 : (now-start)/1000);
+    gl.uniform2f(uPar, parX, parY);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (!reduced && !document.hidden) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden && !reduced) requestAnimationFrame(frame);
+  });
+})();
+</script>
+
 <div class="wrap">
 
 <header>
+  <video autoplay muted loop playsinline poster="media/poster-v3.jpg" src="media/profile-loop-v3.mp4" aria-label="Blender v3 digital twin of Aries Hilton, looping turntable" style="width:170px;height:170px;border-radius:50%;object-fit:cover;border:2px solid var(--line);margin:0 auto 18px;display:block;background:#000;box-shadow:0 0 44px rgba(90,180,255,0.35),0 0 70px rgba(255,110,30,0.22);"></video>
   <h1>The Digital Twin</h1>
   <div class="aka">Aries (Drake) Hilton · Frozen In Flames</div>
   <p class="lede">Ask the twin about the work. Every answer is drawn from Aries's published GitHub record, and cited to the repository it came from. If the record does not cover a question, the twin says so plainly.</p>
