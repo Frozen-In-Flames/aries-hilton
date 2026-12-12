@@ -5,73 +5,155 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aries (Drake) Hilton, Frozen In Flames</title>
 <style>
-  :root { --bg: #0a0a0f; --fg: #e8e8ec; --dim: #9a9aa5; --ice: #7fd4ff; --line: #23232e; }
+  :root { --fg: #eef2f6; --dim: #b9c4cf; --ice: #8fd8ff; --fire: #ffb37a; --line: rgba(180,210,235,0.28); --card: rgba(8,12,20,0.55); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--fg); font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.7; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+  html { background: #05070d; }
+  body { color: var(--fg); font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.7; text-shadow: 0 1px 8px rgba(0,0,0,0.55); }
+  #living-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
   header { text-align: center; margin-bottom: 48px; }
-  header img { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line); margin-bottom: 20px; }
+  .profile { width: 190px; height: 190px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line); margin: 0 auto 20px; display: block; background: #000; box-shadow: 0 0 44px rgba(90,180,255,0.35), 0 0 70px rgba(255,110,30,0.22); }
   h1 { font-size: 2rem; letter-spacing: 0.01em; }
   .aka { color: var(--ice); font-size: 1.1rem; margin-top: 6px; }
   .lede { color: var(--dim); margin-top: 14px; font-size: 1.05rem; }
-  section { margin-bottom: 40px; }
+  section { margin-bottom: 40px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px 26px 22px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--ice); font-weight: 600; }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; color: var(--fire); }
   p { margin-bottom: 14px; }
-  a { color: var(--ice); text-decoration: none; border-bottom: 1px solid #2c4a5e; }
+  a { color: var(--ice); text-decoration: none; border-bottom: 1px solid rgba(143,216,255,0.4); }
   a:hover { border-bottom-color: var(--ice); }
   .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-  .links a { border: 1px solid var(--line); border-radius: 8px; padding: 10px 18px; }
+  .links a { border: 1px solid var(--line); border-radius: 8px; padding: 10px 18px; background: rgba(10,16,26,0.5); }
   .links a:hover { border-color: var(--ice); }
-  footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--dim); font-size: 0.9rem; text-align: center; }
   figure { margin: 18px 0; }
-  figure img, figure video { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); background: #000; }
+  figure img, figure video { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); background: #000; }
   figcaption { color: var(--dim); font-size: 0.92rem; margin-top: 8px; line-height: 1.55; }
-  .status { border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
+  .status { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 16px 0; background: rgba(10,16,26,0.5); }
   .status strong { color: var(--ice); }
-  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--dim); font-size: 0.9rem; text-align: center; }
+  @media (max-width: 560px) { .wrap { padding: 32px 16px 64px; } section { padding: 20px 18px 16px; } .profile { width: 160px; height: 160px; } }
 </style>
 </head>
 <body>
+<canvas id="living-bg" aria-hidden="true"></canvas>
+<script>
+(function () {
+  var canvas = document.getElementById('living-bg');
+  var gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false });
+  if (!gl) { canvas.style.display = 'none'; return; }
+  var vs = 'attribute vec2 p; void main(){ gl_Position = vec4(p,0.0,1.0); }';
+  var fs = [
+    'precision mediump float;',
+    'uniform vec2 uRes; uniform float uTime; uniform vec2 uPar;',
+    'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }',
+    'float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);',
+    '  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }',
+    'float fbm(vec2 p){ float v=0.0, a=0.5; for(int i=0;i<5;i++){ v+=a*noise(p); p=p*2.03+vec2(17.3,9.1); a*=0.55; } return v; }',
+    'float particles(vec2 uv, float scale, float speed, float dir){',
+    '  vec2 g = uv*scale; g.y += uTime*speed*dir; g.x += sin(uTime*0.3+floor(g.y))*0.15;',
+    '  vec2 id = floor(g); vec2 f = fract(g)-0.5;',
+    '  float h = hash(id);',
+    '  vec2 off = vec2(hash(id+7.0), hash(id+13.0))-0.5;',
+    '  float d = length(f-off*0.7);',
+    '  float tw = 0.55+0.45*sin(uTime*(1.0+h*2.0)+h*40.0);',
+    '  return smoothstep(0.09,0.0,d)*step(0.72,h)*tw;',
+    '}',
+    'void main(){',
+    '  vec2 uv = gl_FragCoord.xy/uRes;',
+    '  vec2 asp = vec2(uRes.x/uRes.y, 1.0);',
+    '  vec2 p = (uv-0.5)*asp;',
+    '  float t = uTime*0.045;',
+    '  vec2 par = uPar*0.06;',
+    '  float vapor = fbm(p*2.4 + vec2(t*1.4, -t) + par);',
+    '  float vapor2 = fbm(p*4.5 - vec2(t*2.0, t*0.6) - par*1.7);',
+    '  float depth = fbm(p*1.3 + vec2(-t*0.5, t*0.3) + par*0.5);',
+    '  vec3 deep = vec3(0.012,0.016,0.035);',
+    '  vec3 iceDeep = vec3(0.02,0.10,0.18);',
+    '  vec3 ice = vec3(0.20,0.62,0.85);',
+    '  vec3 fireDeep = vec3(0.16,0.03,0.01);',
+    '  vec3 fire = vec3(0.95,0.38,0.08);',
+    '  float iceSide = smoothstep(0.25,-0.55,p.x + (vapor-0.5)*0.55);',
+    '  float fireSide = smoothstep(-0.25,0.55,p.x + (vapor2-0.5)*0.55);',
+    '  float rise = smoothstep(0.75,-0.65,p.y);',
+    '  vec3 col = deep;',
+    '  col = mix(col, iceDeep, depth*0.85);',
+    '  col += ice * iceSide * pow(vapor,2.4) * 0.55;',
+    '  col += ice * pow(vapor2,3.0) * 0.16;',
+    '  col = mix(col, fireDeep, fireSide*rise*0.75);',
+    '  col += fire * fireSide * pow(vapor2,2.2) * rise * 0.65;',
+    '  col += vec3(1.0,0.62,0.20) * fireSide * pow(vapor,4.0) * rise * 0.5;',
+    '  float frost = particles(uv*asp + par*2.0, 26.0, 0.028, 1.0);',
+    '  float embers = particles(uv*asp - par*2.6, 20.0, 0.045, -1.0);',
+    '  col += vec3(0.65,0.85,1.0) * frost * (0.25+0.75*iceSide) * 0.8;',
+    '  col += vec3(1.0,0.45,0.10) * embers * (0.25+0.75*fireSide) * 0.9;',
+    '  float vig = smoothstep(1.25,0.35,length(p));',
+    '  col *= 0.45+0.55*vig;',
+    '  gl_FragColor = vec4(col,1.0);',
+    '}'
+  ].join('\n');
+  function shader(type, src){ var s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s; }
+  var prog = gl.createProgram();
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { canvas.style.display='none'; return; }
+  gl.useProgram(prog);
+  var buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  var loc = gl.getAttribLocation(prog,'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var uRes = gl.getUniformLocation(prog,'uRes');
+  var uTime = gl.getUniformLocation(prog,'uTime');
+  var uPar = gl.getUniformLocation(prog,'uPar');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var parX = 0, parY = 0, targetX = 0, targetY = 0;
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.floor(window.innerWidth*dpr*0.75);
+    canvas.height = Math.floor(window.innerHeight*dpr*0.75);
+    gl.viewport(0,0,canvas.width,canvas.height);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  window.addEventListener('pointermove', function(e){
+    targetX = (e.clientX/window.innerWidth-0.5)*2;
+    targetY = (e.clientY/window.innerHeight-0.5)*2;
+  }, { passive: true });
+  window.addEventListener('scroll', function(){
+    targetY = Math.min(window.scrollY/1200, 1.4)-0.4;
+  }, { passive: true });
+  var start = performance.now();
+  function frame(now){
+    parX += (targetX-parX)*0.04;
+    parY += (targetY-parY)*0.04;
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform1f(uTime, reduced ? 24.0 : (now-start)/1000);
+    gl.uniform2f(uPar, parX, parY);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (!reduced && !document.hidden) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden && !reduced) requestAnimationFrame(frame);
+  });
+})();
+</script>
+
 <div class="wrap">
 
 <header>
-  <img src="avatar.jpg" alt="Blender v3 digital twin of Aries Hilton, front head render">
+  <video class="profile" autoplay muted loop playsinline poster="media/poster-v3.jpg" src="media/profile-loop-v3.mp4" aria-label="Blender v3 digital twin of Aries Hilton, looping turntable"></video>
   <h1>Aries (Drake) Hilton</h1>
   <div class="aka">Frozen In Flames</div>
-  <p class="lede">American music producer and software developer. Trap and hip-hop as Frozen In Flames. Open-source builder. Author.</p>
+  <p class="lede">Music producer, software architect, and author with more than 15 years of development experience. Trap and hip-hop as Frozen In Flames, released through his label, Lucid Triangulation Records. Co-owner and chief technology officer of SunSiteVR LLC, and inventor of the SSVR Aqua Drone.</p>
 </header>
 
 <section>
-  <h2>Music</h2>
-  <p>Hilton produces music as Frozen In Flames, working primarily in trap and hip-hop, with a second pillar in nu-metal, emo, grunge, and shoegaze guitar. His catalog runs 700+ songs deep, released independently through his label, Lucid Triangulation Records. He builds his own virtual instruments and keeps around 200 custom FX presets in rotation.</p>
-  <div class="links">
-    <a href="https://www.youtube.com/channel/UCHMyjffSgK7MPK5ZvLbVZlg">YouTube channel</a>
-  </div>
-</section>
-
-<section>
-  <h2>Software</h2>
-  <p>Hilton publishes open-source software through his Frozen In Flames GitHub account: a procedural VR/AR/MR/XR engine with zero asset files, a browser-based audio engine, a MIDI vocal training application, and patent-portfolio API software that turns any USPTO portfolio into per-patent REST APIs.</p>
-  <div class="links">
-    <a href="https://github.com/Frozen-In-Flames">GitHub account</a>
-    <a href="https://github.com/Frozen-In-Flames/polyglot-procedural-engine">Polyglot Procedural Engine</a>
-    <a href="https://github.com/Frozen-In-Flames/patent-portfolio-apis">Patent Portfolio APIs</a>
-  </div>
-</section>
-
-<section>
-  <h2>Product Families</h2>
-  <p>The work is organized in four product families. Each family is a set of open-source repositories under the Frozen In Flames GitHub account, connected by shared formats and shared data.</p>
-  <p><strong>Music workstation.</strong> The production chain: VariTheory and the beatboxing-to-MIDI converter write Standard MIDI Files, Frozen In Flames Studio and the MIDI Vocal Trainer consume them, the Channel Strip and the Frozen In Flames plugin process the audio, fif-ears analyzes it, Kindling evolves a catalog over time, and Reactor renders the result as video. The Voice Asset Format carries a voice between engines the way a mesh format carries geometry.</p>
-  <p><strong>Civic intelligence and Nation Kit.</strong> The public-record chain: Patent Portfolio APIs expose a USPTO portfolio as per-patent REST APIs, Mergers and Acquisitions for Peace screens candidates from that data, and the S&amp;P 500 Corporate Stack maps the vendor landscape. The Nation Kit is the six settlement cores (the Ledger, the Registry, the Shield, the Sword, the Commons, and the Safety Net) that share one data directory and one settlement model. DeadRamp and DeadRamp Base apply the same method to the federal marketplace, rebuilding its offerings as open implementations.</p>
-  <p><strong>Spatial twins.</strong> The three-dimensional chain: the Polyglot Procedural Engine is the runtime, with zero asset files and every visual generated in code; the digital twin on this page is its portrait surface; and the Energy Not Enemy working model is its walkable physical argument, a building-scale thermal power plant simulated in three independent implementations against the figures published in the book.</p>
-  <p><strong>Host platform.</strong> The substrate: Frozen In Flames OS, a NixOS and FreeBSD host that runs the other families as local services, and Limit Breakers, the research programme that records each case where a platform limit was replaced by a locally built tool, with the evidence for each case.</p>
-</section>
-
-<section>
   <h2>Digital Twin</h2>
-  <p>Hilton's bio carries a digital twin. The current twin visual is the Blender v3 character, built from scratch in December 2026 from a target sculpt video Hilton supplied, together with his reference photographs. It is the likeness build of record. A separate talkable twin answers questions about his repositories from the published record of that work, citing the repository each answer came from; if the record does not cover a question, it says so rather than improvising.</p>
-  <div class="status"><strong>Current status, December 12, 2026:</strong> Blender v3 delivered. Likeness is in progress and disputed until Hilton judges a version exact; no version on this page is claimed as an exact likeness. On delivery Hilton assessed v3 as decent progress, with detailed judgment pending and iteration continuing on his direction.</div>
+  <p>The twin visual of record is the Blender v3 character, built from scratch in December 2026 from a target sculpt video Hilton supplied, together with his reference photographs. The profile image above is that character, turning. A separate talkable twin answers questions about his repositories from the published record of that work, citing the repository each answer came from; if the record does not cover a question, it says so rather than improvising.</p>
+  <div class="status"><strong>Current status, December 12, 2026:</strong> Blender v3 delivered. Likeness is in progress and disputed until Hilton judges a version exact; no version on this page is claimed as an exact likeness. On delivery he assessed v3 as decent progress, with detailed judgment pending and iteration continuing on his direction.</div>
   <figure>
     <video controls preload="none" poster="media/poster-v3.jpg" src="media/turntable-v3.mp4"></video>
     <figcaption>Blender v3 turntable, delivered December 12, 2026. Copper-red wavy hair with full hairline coverage, thick red brows, blue eyes, handlebar mustache, and a full curly red beard, in the retained ice and fire environment. Web-weight encode of the 1920 by 1080 master render.</figcaption>
@@ -112,8 +194,36 @@
 </section>
 
 <section>
+  <h2>Music</h2>
+  <p>Hilton produces as Frozen In Flames, working primarily in trap and hip-hop, with a second pillar in nu-metal, emo, grunge, and shoegaze guitar. More than 700 songs have been released as Aries Hilton; more than 50 are live on streaming today through DistroKid, and the music operation is his label, Lucid Triangulation Records. He builds his own virtual instruments and keeps around 200 custom FX presets in rotation. On November 28, 2026 he was accepted to Roc Nation Distribution as Frozen In Flames; account setup is in progress and no releases are claimed live there yet.</p>
+  <div class="links">
+    <a href="https://www.youtube.com/@AriesHilton">YouTube, @AriesHilton</a>
+    <a href="https://frozeninflames.bandcamp.com/">Bandcamp, Frozen In Flames</a>
+    <a href="https://frozeninflames.gumroad.com/l/zulcsm">Scales Template on Gumroad</a>
+  </div>
+</section>
+
+<section>
+  <h2>Kindling and Distribution</h2>
+  <p>Kindling is Hilton's open music creation system: an artist's own catalog, instruments, and voice model in one working system that evolves with the work. Version 33, Harmonic Paradigms, shipped December 12, 2026. It renders intelligible vocals through a voice model trained on his own recordings, measured at 0.082 word error rate on novel lines against a 0.25 target stated in advance, and adds seven named harmony paradigms computed over diatonic step space, with harmony pitch accuracy measured at 2.0 to 8.2 cents mean absolute error per paradigm. Sung timbre remains a judgment for his ears, and the Spanish gap is recorded openly; both limits are stated in the release notes rather than smoothed over.</p>
+  <p>The companion Music Distribution Service, version 1.0.0 published December 7, 2026, implements a no-debt distribution model in code: the platform share is configurable only inside a 10 to 20 percent band, no data structure in the system can hold a debt or recoupment balance, and stopping payment ends model evolution and new posts without touching ownership, the existing model, or catalog earnings. Delivery to streaming services is labeled unproven in its own documentation until a supplier contract is signed.</p>
+  <div class="links">
+    <a href="https://github.com/Frozen-In-Flames">GitHub, Frozen-In-Flames</a>
+  </div>
+</section>
+
+<section>
+  <h2>Software</h2>
+  <p>Hilton publishes open-source software under the Frozen In Flames GitHub account: 57 public repositories, 50 of them at TRL-7 mission-ready as of December 8, 2026, each held to the same standard that a release is finished only when its central capability is implemented and proven by tests that exercise it. The Polyglot Procedural Engine, at version 3.5.1, is a spatial computing engine with zero asset files: every visual is generated procedurally at runtime, across TypeScript, C++, Python, C#, Swift, and Kotlin, with 718 tests passing. Gambit Vanguard is his game, with the shipped indie edition preserved as the foundation for a separate larger edition. Frozen In Flames OS is a libre NixOS-based host distribution integrating 39 open-source platforms, verified in-guest at 46 of 48 platform and service checks.</p>
+  <div class="links">
+    <a href="https://github.com/Frozen-In-Flames/polyglot-procedural-engine">Polyglot Procedural Engine</a>
+    <a href="https://github.com/Frozen-In-Flames">All repositories</a>
+  </div>
+</section>
+
+<section>
   <h2>Technology</h2>
-  <p>Hilton is a co-owner, chief technology officer, and co-founder of SunSiteVR LLC, a New Mexico-based company built around the SSVR Aqua Drone. He is the inventor of the SSVR Aqua Drone, a multi-environment drone designed to operate on land, in the air, and underwater, combining lidar, sonar, and photogrammetry for surveying and inspection applications. The drone program was featured as a case study in the New Mexico Small Business Assistance (NMSBA) Program's 2024 Perspectives report, published through Sandia National Laboratories.</p>
+  <p>Hilton is a co-owner, chief technology officer, and co-founder of SunSiteVR LLC. SunSiteVR is the drone: he invented the SSVR Aqua Drone, a multi-environment drone designed to operate on land, in the air, and underwater, combining lidar, sonar, and photogrammetry for surveying and inspection. Everything else on this page is him personally, as Aries Hilton and Frozen In Flames; the music operation is Lucid Triangulation Records.</p>
   <div class="links">
     <a href="https://sunsitevr.com">SunSiteVR</a>
   </div>
@@ -121,8 +231,9 @@
 
 <section>
   <h2>Authorship</h2>
-  <p>In 2026, Hilton self-published <em>Energy Not Enemy</em>, a 319-page book on building-scale thermal power systems: parabolic-profile Fresnel lens plus Tesla valve plus closed-loop boiler plus steam turbine, no photovoltaics. Published openly as a defensive publication. Free to read and buy or build from.</p>
+  <p><em>Energy Not Enemy</em> is Hilton's 319-page book on harnessing physical energy at building scale: parabolic Fresnel lens, Tesla valve, closed-loop boiler, and steam turbine, with no photovoltaics. It is published openly as a defensive publication, with only the integration claimed. His survey-to-book program has published six books so far, each generated from a respondent's own survey answers in a named genre, audited against measured gates, and regenerated as a corrected edition whenever a defect is found. Frozen In Flames is the demonstration respondent; the system is built to write any respondent's book from their own facts.</p>
   <div class="links">
+    <a href="https://frozeninflames.gumroad.com/l/toldnu">Energy Not Enemy on Gumroad</a>
     <a href="https://frozen-in-flames.itch.io/energy-not-enemy">Read on itch.io</a>
     <a href="https://archive.org/details/energy-not-enemy">Internet Archive</a>
   </div>
