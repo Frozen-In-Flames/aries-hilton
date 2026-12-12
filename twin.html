@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Digital Twin — Aries (Drake) Hilton</title>
+<title>The Digital Twin, Aries (Drake) Hilton</title>
 <script type="importmap">
 {
   "imports": {
@@ -59,6 +59,12 @@
   #answer .ptext { white-space: pre-wrap; font-size: 0.97rem; color: var(--fg); }
   #answer .cite { color: var(--dim); font-size: 0.88rem; margin-top: 6px; }
   footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--dim); font-size: 0.9rem; text-align: center; }
+  figure { margin: 18px 0; }
+  figure img, figure video { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); background: #000; }
+  figcaption { color: var(--dim); font-size: 0.92rem; margin-top: 8px; line-height: 1.55; }
+  .status { border: 1px solid var(--line); border-radius: 12px; background: #ffffff; padding: 14px 18px; margin: 16px 0; text-align: left; }
+  .status strong { color: var(--ice); }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
 </style>
 </head>
 <body>
@@ -71,27 +77,55 @@
 </header>
 
 <section>
+  <h2>Current twin: Blender v3</h2>
+  <p>The twin visual of record is the Blender v3 character, built from scratch in December 2026 from a target sculpt video Aries supplied, together with his reference photographs. Neither the earlier clay head model nor the Blender v1 or v2 characters were used as a base or a goal.</p>
+  <div class="status"><strong>Current status, December 12, 2026:</strong> Blender v3 delivered. Likeness is in progress and disputed until Aries judges a version exact; no version on this page is claimed as an exact likeness. On delivery he assessed v3 as decent progress, with detailed judgment pending.</div>
+  <figure>
+    <video controls preload="none" poster="media/poster-v3.jpg" src="media/turntable-v3.mp4"></video>
+    <figcaption>Blender v3 turntable, delivered December 12, 2026. Copper-red wavy hair with full hairline coverage, thick red brows, blue eyes, handlebar mustache, and a full curly red beard, in the retained ice and fire environment. Web-weight encode of the 1920 by 1080 master render.</figcaption>
+  </figure>
+  <figure>
+    <img src="media/comparison-v3.jpg" alt="Side by side comparison of the target sculpt frame and the Blender v3 front render">
+    <figcaption>Comparison of record for v3: the target sculpt frame beside the v3 front render. Hair colour, hairline, texture, brows, mustache, and beard match the target. The face remains smoother and rounder than the sculpt, with weaker brow, cheek, and nose planes, fainter forehead lines, and smaller eyes. The overall read is stylized, not sculpt-real, and is recorded as such.</figcaption>
+  </figure>
+  <h3>Render history</h3>
+  <p><strong>Blender v1, delivered December 8, 2026, rejected.</strong> The ice and fire environment landed; the likeness did not. Hair rendered as flat ribbons, two white disc artifacts appeared at ear height, and front angles sat behind too much haze. Aries rejected it the same day: it did not look like him and resembled the disliked earlier twin. The governing rule from that verdict: build only on his likeness, never on the earlier twin as base or goal.</p>
+  <figure>
+    <video controls preload="none" poster="media/poster-v1.jpg" src="media/turntable-v1.mp4"></video>
+    <figcaption>Blender v1 turntable, December 8, 2026. Environment established; likeness rejected.</figcaption>
+  </figure>
+  <p><strong>Blender v2, delivered December 9, 2026, rejected December 10.</strong> Rebuilt on his references with the v1 root causes fixed: explicit hair curve radius, the white alpha cornea shell removed, and the fire plume moved outside the camera ring. Aries rejected v2 because it still did not look like him and the hair was the wrong colour, neither brown nor straight, with a hairline that read as balding when he is not bald. He supplied the target sculpt video and authorized starting all the way over, with exact likeness as the bar.</p>
+  <figure>
+    <video controls preload="none" poster="media/poster-v2.jpg" src="media/turntable-v2.mp4"></video>
+    <figcaption>Blender v2 turntable, December 9, 2026. Technical defects fixed; likeness rejected, restart ordered.</figcaption>
+  </figure>
+  <p><strong>Blender v3, delivered December 12, 2026, current.</strong> Colours pixel-sampled from the target frames: hair, beard, mustache, and brows in one copper-red family. Roughly 42,000 wavy, wiry scalp strands with full hairline coverage, short sides, and a swept-back top; roughly 14,500 curly beard strands on the jaw, chin, and neck; a handlebar mustache built as its own shaped mass sweeping past the mouth corners; thick red brows; blue eyes; a broad face and forehead. Nine side-by-side comparison iterations against the target frame preceded delivery. No right-profile reference exists, so the right side is mirrored inference.</p>
+</section>
+
+<section>
+  <h2>Earlier clay head model (superseded, disputed)</h2>
+  <p>The interactive model below is the earlier twin, published November 16, 2026 and rejected by Aries on November 17, 2026 as half-done and not his exact likeness. It is superseded by the Blender v3 character above as the visual of record and remains here only as part of the render history, and as the surface the talkable twin still runs on. It is not the current twin.</p>
   <div id="stage">
     <div class="loading" id="stageLoading">Loading the twin…</div>
     <div class="hint">Drag to orbit · Scroll to zoom</div>
   </div>
-  <p class="caption">The twin is a three dimensional likeness of Aries Hilton, reconstructed from a 360 degree recorded orbit of a clay sculpt of him. The sculpt supplies the geometry. Colour was applied to that geometry at his direction: red hair and beard, blue eyes, purple shoulders, green torso. Colour moves no vertex. The likeness is a reconstruction, measured at 0.895 mean silhouette agreement with the recorded orbit, and is not claimed as exact.</p>
+  <p class="caption">The earlier clay head model, superseded and disputed: a three dimensional reconstruction from a 360 degree recorded orbit of a clay sculpt of Aries Hilton. The sculpt supplies the geometry. Colour was applied to that geometry at his direction: red hair and beard, blue eyes, purple shoulders, green torso. Colour moves no vertex. The likeness is a reconstruction, measured at 0.895 mean silhouette agreement with the recorded orbit, and is not claimed as exact. Aries rejected this model on November 17, 2026; the Blender v3 character above is the visual of record.</p>
   <section class="versions">
-    <h2>Version history</h2>
-    <p>The twin is rebuilt in the open. Each version below states what changed and what was measured.</p>
+    <h2>Earlier model version history</h2>
+    <p>The clay head model was rebuilt in the open before it was superseded. Each version below states what changed and what was measured.</p>
     <ul>
       <li><strong>v1, November 2026.</strong> First reconstruction of the head from the recorded orbit of the clay sculpt. Silhouette agreement with the orbit was the baseline every later version is measured against.</li>
       <li><strong>v2, November 2026.</strong> Refined carve. Mean silhouette agreement 0.886 across views; weakest single view 0.700.</li>
       <li><strong>v3, November 2026.</strong> Fine carve at 71,524 vertices, about 3.3 times the geometry density of v1, with brow, eye recess, and nose form restored. Mean silhouette agreement 0.895; weakest single view 0.835. Teeth, hair strands, beard curls, and the fade remain painted texture in the source recording, finer than the mesh the recording can support.</li>
       <li><strong>v4, November 2026.</strong> Colour applied to the v3 geometry at Aries's direction: red hair and beard, blue eyes. No vertex moved.</li>
-      <li><strong>v5, November 2026.</strong> Current version. Presentation colours completed: purple shoulders, green torso, on the same v3 geometry. No vertex moved.</li>
+      <li><strong>v5, November 2026.</strong> Final clay head version before supersession. Presentation colours completed: purple shoulders, green torso, on the same v3 geometry. No vertex moved. Superseded December 12, 2026 by the Blender v3 character above.</li>
     </ul>
   </section>
 </section>
 
 <section>
   <h2>Tour the repositories</h2>
-  <p>All 29 repositories in the record are one tap away — or take the guided tour through the flagship work, stop by stop. Every stop is answered from the published record, with its source cited.</p>
+  <p>All 29 repositories in the record are one tap away, or take the guided tour through the flagship work, stop by stop. Every stop is answered from the published record, with its source cited.</p>
   <div class="tour-bar">
     <button type="button" id="tourBtn">▶ Take the tour</button>
     <span id="tourStatus"></span>
@@ -103,13 +137,13 @@
 <section>
   <h2>Talk to the twin</h2>
   <form class="ask" id="askForm">
-    <input type="text" id="q" placeholder="Ask about a repo — e.g. What does fif-ears do?" autocomplete="off">
+    <input type="text" id="q" placeholder="Ask about a repo, e.g. What does fif-ears do?" autocomplete="off">
     <button type="submit" id="askBtn">Ask</button>
     <button type="button" id="micBtn" hidden>🎤 Speak</button>
   </form>
   <div class="controls-row">
     <label><input type="checkbox" id="speakToggle"> Speak answers aloud</label>
-    <span class="voice-note"><strong>Interim voice</strong> — Aries's own voice model is in training. Until it lands, spoken answers use your browser's voice, not his.</span>
+    <span class="voice-note"><strong>Interim voice</strong>, Aries's own voice model is in training. Until it lands, spoken answers use your browser's voice, not his.</span>
   </div>
   <div id="status">Loading the record…</div>
   <div id="answer" aria-live="polite"></div>
@@ -142,7 +176,7 @@ renderer.setSize(stage.clientWidth, stage.clientHeight);
 stage.appendChild(renderer.domElement);
 
 // Presentation rig for the Muse character (v5: the clay-true geometry
-// with Aries's color spec as a COLOR_0 layer — red hair and beard, blue
+// with Aries's color spec as a COLOR_0 layer, red hair and beard, blue
 // eyes, purple shoulders and collar, green torso). The avatar reference
 // presents the character on clean white under soft studio light, so the
 // stage does the same: white background, a broad hemisphere base, a soft
@@ -248,18 +282,18 @@ const DISTINCTIVE_IDF = 3.2;   // a query term rarer than this can anchor an ans
 const MIN_SCORE = 0.05;
 /* Gate v2 (after the 2026-11-16 interview battery: 15/24, with 7 false
  * covers). Three repairs, all measured against that battery:
- * 1. Topical anchor — at 1,025 chunks the idf scale is compressed, so
+ * 1. Topical anchor, at 1,025 chunks the idf scale is compressed, so
  *    function words (he = 5.99, word = 5.37, do = 3.81) and identity
- *    tokens (aries, frozen, flames, repository — present in every chunk's
+ *    tokens (aries, frozen, flames, repository, present in every chunk's
  *    furniture) cleared the distinctiveness bar and anchored answers to
  *    questions the record does not cover. They still count for scoring;
  *    they may no longer anchor.
- * 2. Entity check — a repository, product, company, or place named in
+ * 2. Entity check, a repository, product, company, or place named in
  *    the question must actually appear in the record; an invented repo
  *    name tokenizes into real words and outscored genuine answers.
  *    Asking for the twin's own instructions also declines: they are not
  *    part of the published record, so there is nothing to cite.
- * 3. Header gravity — repo header/overview chunks outranked the section
+ * 3. Header gravity, repo header/overview chunks outranked the section
  *    chunks that answer the question, so headers are damped (x0.8) and
  *    section chunks whose heading matches a distinctive query term are
  *    boosted (x1.4). */
@@ -439,7 +473,7 @@ function renderAnswer(question, res) {
   if (!res.covered) {
     lead.textContent = "My record doesn't cover that yet.";
     const body = document.createElement('p');
-    body.textContent = 'The twin answers only from Aries\'s published repositories, and it will not improvise facts about the work. Try asking about a specific project — fif-ears, VariTheory, the Nation Kit, DeadRamp, the Voice Asset Format.';
+    body.textContent = 'The twin answers only from Aries\'s published repositories, and it will not improvise facts about the work. Try asking about a specific project, fif-ears, VariTheory, the Nation Kit, DeadRamp, the Voice Asset Format.';
     answerEl.append(lead, body);
     window.__twin.last = { question, covered: false, repos: [], scores: [] };
     speak(lead.textContent);
@@ -447,8 +481,8 @@ function renderAnswer(question, res) {
   }
   const repos = [...new Set(res.top.map((t) => t.chunk.r))];
   lead.textContent = repos.length === 1
-    ? `Here's what the record says — from ${repos[0]}:`
-    : `Here's what the record says — from ${repos[0]}, with related passages from ${repos.slice(1).join(' and ')}:`;
+    ? `Here's what the record says, from ${repos[0]}:`
+    : `Here's what the record says, from ${repos[0]}, with related passages from ${repos.slice(1).join(' and ')}:`;
   answerEl.appendChild(lead);
   for (const { chunk, score } of res.top) {
     const wrap = document.createElement('div');
@@ -484,7 +518,7 @@ document.getElementById('askForm').addEventListener('submit', (e) => {
   const question = document.getElementById('q').value.trim();
   if (!question) return;
   if (!IDX) {
-    document.getElementById('status').textContent = 'Still loading the record — one moment.';
+    document.getElementById('status').textContent = 'Still loading the record, one moment.';
     return;
   }
   renderAnswer(question, retrieve(question));
@@ -536,7 +570,7 @@ document.getElementById('tourBtn').addEventListener('click', () => {
 tourNext.addEventListener('click', () => {
   tourIdx++;
   if (tourIdx >= TOUR_STOPS.length) {
-    tourStatus.textContent = 'Tour complete — all 8 flagship stops. The chips above keep exploring the rest of the record.';
+    tourStatus.textContent = 'Tour complete, all 8 flagship stops. The chips above keep exploring the rest of the record.';
     tourNext.hidden = true;
     tourIdx = -1;
     return;
